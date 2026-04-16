@@ -32,7 +32,29 @@ const getConcerts = function () {
     })
     .then((data) => {
       // se finisco qui, l'operazione di ESTRAZIONE JSON è andata a buon fine!
+
+      // qui, per prima cosa, nascondo lo spinner dalla pagina!
+      document.getElementById('spinner-section').classList.add('d-none')
+
       console.log('ARRAY DI CONCERTI ESISTENTI', data)
+      //   ora, da questo array di concerti, dobbiamo creare delle colonne con dentro delle card
+      data.forEach((concertObject) => {
+        const newCol = document.createElement('div')
+        newCol.classList.add('col')
+        newCol.innerHTML = `
+            <div class="card">
+                <img src="https://thumbs.dreamstime.com/b/rock-concert-29673156.jpg" class="card-img-top" alt="concert stock picture">
+                <div class="card-body">
+                    <h5 class="card-title">${concertObject.name}</h5>
+                    <p class="card-text">${concertObject.description}</p>
+                    <p class="card-text">${concertObject.time} - ${concertObject.price}€</p>
+                    <a href="./details.html?id=${concertObject._id}" class="btn btn-primary">VAI AI DETTAGLI</a>
+                </div>
+            </div>
+        `
+        const row = document.getElementById('concerts-row')
+        row.appendChild(newCol)
+      })
     })
     .catch((error) => {
       // qui significa che abbiamo riscontrato un problema

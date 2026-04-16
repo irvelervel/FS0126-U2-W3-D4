@@ -62,6 +62,7 @@ form.addEventListener('submit', function (e) {
         // quindi io qua sì, potrei continuare a estrarre response.json() ma potrei anche solamente
         // accontentarmi del fatto che la response è ok
         alert('CONCERTO SALVATO!')
+        form.reset()
       } else {
         // la response NON è ok, il concerto non è stato accettato dal server
         throw new Error('Il server ha rifiutato il concerto')
@@ -74,3 +75,10 @@ form.addEventListener('submit', function (e) {
 
 // nelle API che seguono i principi RESTful l'endpoint su cui fate l'operazione di GET è anche lo stesso
 // su cui fate le operazioni di POST
+
+const footerYear = function () {
+  const span = document.getElementById('year')
+  span.innerText = new Date().getFullYear()
+}
+
+footerYear()
