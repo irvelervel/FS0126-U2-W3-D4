@@ -31,6 +31,27 @@ const getDetails = function () {
     })
     .then((details) => {
       console.log('DETAILS', details)
+      //   ho recuperato i dettagli del singolo concerto da visualizzare!
+      // adesso spengo lo spinner...
+      document.getElementById('spinner-section').classList.add('d-none')
+      //   prendo la riga in cui appendere la colonna
+      const row = document.getElementById('details')
+      row.innerHTML = `
+        <div class="col-12 col-md-6">
+            <div class="card">
+                <img src="https://thumbs.dreamstime.com/b/rock-concert-29673156.jpg" class="card-img-top" alt="concert stock picture">
+                <div class="card-body">
+                    <h5 class="card-title">${details.name}</h5>
+                    <p class="card-text">${details.description}</p>
+                    <p class="card-text">${details.time} - ${details.price}€</p>
+                    <div class="d-flex justify-content-between">
+                        <a href="./backoffice.html?id=${details._id}" class="btn btn-info">✏️MODIFICA CONCERTO</a>
+                        <button class="btn btn-danger" onclick="deleteConcert()">🗑️ELIMINA CONCERTO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `
     })
     .catch((err) => {
       console.log('ERRORE FETCH', err)
@@ -41,3 +62,23 @@ getDetails()
 
 // GET SU https://striveschool-api.herokuapp.com/api/agenda -> RICEVO TUTTI I CONCERTI
 // GET SU https://striveschool-api.herokuapp.com/api/agenda/69e0a96bf8cd8e0015f29af2 -> RICEVO 1 CONCERTO
+
+const deleteConcert = function () {
+  // questa funzione eliminerà il concerto attualmente visualizzato
+  fetch(concertsURL + '/' + concertID, {
+    method: 'DELETE',
+  })
+    .then((response) => {
+      if (response.ok) {
+        // eliminazione andata a buon fine!
+        alert('CONCERTO ELIMINATO!')
+        // riportiamo l'utente in homepage!
+        location.assign('./index.html')
+      } else {
+        throw new Error("errore nell'eliminazione del concerto!")
+      }
+    })
+    .catch((err) => {
+      console.log('ERRORE FETCH', err)
+    })
+}
